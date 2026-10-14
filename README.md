@@ -4,6 +4,7 @@
 
 I build autonomous systems that perceive, reason, and act — from multi-agent AI pipelines to robotic manipulation. Currently focused on robot learning, motion planning, and applied ML for real-world impact.
 
+<!--
 ---
 
 ## 🔬 What I'm Working On
@@ -43,7 +44,7 @@ I build autonomous systems that perceive, reason, and act — from multi-agent A
 | **BionicReader** | AR speed-reading tool with real-time OCR | OpenCV, Tesseract |
 
 ---
-
+-->
 ## 🎓 Education
 
 **MS, Interdisciplinary Engineering (Robotics)** — Purdue University *(2025–2027)*  
@@ -57,7 +58,7 @@ Coursework: Robot Learning, Autonomous Systems, Multi-Agent Autonomy & Control, 
 ## 💼 Experience Highlights
 
 **Lead Technical Researcher** @ Purdue Data Mine *(2022–Present)*  
-→ Led 5-10 student Agile teams on ML/robotics projects for J&J, CTB, Knudsen Institute, MISO  
+→ Led 10-18 student Agile teams on ML/robotics projects for J&J (x2), CTB, Knudsen Institute, MISO  
 → Architected production-grade pipelines: GenAI, predictive maintenance, time-series forecasting
 
 **Algorithms Team Lead** @ Autonomous Robotics Club of Purdue  
@@ -73,4 +74,4 @@ Coursework: Robot Learning, Autonomous Systems, Multi-Agent Autonomy & Control, 
 
 ---
 
-*Currently seeking Summer 2026 internships in Robotics, ML Engineering, and Applied AI.*
+*Currently seeking Summer 2027 internships in Robotics, ML Engineering, and Applied AI.*
