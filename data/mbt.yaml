@@ -1,0 +1,50 @@
+institution: Purdue University
+program: M.S. Business & Technology
+terms:
+  - term: Fall 2025
+    courses:
+      - code: MGMT 59000
+        title: DevOps and Tech Solutions
+      - code: MGMT 60000
+        title: Accounting for Managers
+      - code: MGMT 68300
+        title: Technology-Driven Business
+  - term: Spring 2026
+    courses:
+      - code: MGMT 65430
+        title: Negotiations in Organizations
+      - code: MGMT 65730
+        title: Technology Strategy
+  - term: Summer 2026
+    courses:
+      - code: MGMT 61000
+        title: Financial Management
+  - term: Fall 2026
+    courses:
+      - code: FIN 64400
+        title: Venture Capital & Investment Banking
+      - code: MIS 58900
+        title: Computational Business Intelligence
+      - code: MIS 68000
+        title: Economic Analysis of Tech Markets
+      - code: MIS 69000
+        title: Industrial Experience Prep
+      - code: MKTG 51200
+        title: Marketing Management
+      - code: STRT 65810
+        title: Corporate Consulting Experiential
+  - term: Spring 2027
+    in_progress: true
+    courses:
+      - code: MIS 59000
+        title: Emerging Tech & Business Models
+      - code: MIS 59000
+        title: MBT Capstone
+      - code: MIS 68200
+        title: Digital Product Design
+      - code: MIS 68510
+        title: Tech Governance & Regulation
+      - code: OBHR 59100
+        title: Launching Global Leaders
+      - code: OBHR 65420
+        title: Leadership

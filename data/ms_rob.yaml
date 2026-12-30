@@ -1,0 +1,32 @@
+institution: Purdue University
+program: M.S. Interdisciplinary Engineering/Robotics
+terms:
+  - term: Fall 2025
+    courses:
+      - code: ECE 57000
+        title: Artificial Intelligence
+      - code: ME 59700AS
+        title: Autonomous Systems
+  - term: Spring 2026
+    courses:
+      - code: AAE 59000MAAC
+        title: Multi-Agent Autonomy and Control
+      - code: CS 55800
+        title: Introduction to Robot Learning
+      - code: CS 59300SWR
+        title: Software Engineering/Robotics
+  - term: Summer 2026
+    courses:
+      - code: ENGR 59600
+        title: Autonomy, IoT, & Robotics Project
+  - term: Fall 2026
+    courses:
+      - code: CS 59300ILR
+        title: Imitation Learning/Robotics
+  - term: Spring 2027
+    in_progress: true
+    courses:
+      - code: CS 51400
+        title: Numerical Analysis
+      - code: CS 59300HRI
+        title: Human-Robot Interaction

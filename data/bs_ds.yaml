@@ -1,0 +1,110 @@
+institution: Purdue University
+program: B.S. Data Science
+subtitle: Double major in Applied Statistics, minor in Design & Innovation
+terms:
+  - term: Fall 2021
+    courses:
+      - code: ANTH 21000
+        title: Technology and Culture
+      - code: ECON 25100
+        title: Microeconomics
+      - code: HONR 19900
+        title: Research I
+      - code: MA 10800
+        title: Math Profession & Discipline
+      - code: MA 16100
+        title: Plane Analytic Geometry & Calculus I
+      - code: PHYS 22000
+        title: General Physics
+  - term: Spring 2022
+    courses:
+      - code: CS 17700
+        title: Programming with Multimedia Objects
+      - code: HONR 29900
+        title: Research Thinking
+      - code: MA 16200
+        title: Plane Analytic Geometry & Calculus II
+      - code: PHYS 22100
+        title: General Physics
+      - code: PSY 12000
+        title: Elementary Psychology
+  - term: Fall 2022
+    courses:
+      - code: ASTR 26300
+        title: Descriptive Astronomy - Solar System
+      - code: COM 21700
+        title: Science Writing & Presentation
+      - code: MA 35100
+        title: Elementary Linear Algebra
+      - code: STAT 35000
+        title: Intro to Statistics
+      - code: TDM 10100
+        title: The Data Mine Seminar I
+      - code: TDM 11100
+        title: Corporate Partners I
+  - term: Spring 2023
+    courses:
+      - code: CS 18000
+        title: Problem Solving & O-O Programming
+      - code: MA 37500
+        title: Intro Discrete Math
+      - code: STAT 41600
+        title: Probability
+      - code: TDM 10200
+        title: The Data Mine Seminar II
+      - code: TECH 22000
+        title: Design Technology for People
+  - term: Fall 2023
+    courses:
+      - code: CS 24200
+        title: Introduction to Data Science
+      - code: ENTR 20000
+        title: Intro Entrepreneurship & Innovation
+      - code: PHIL 20800
+        title: Ethics of Data Science
+      - code: STAT 41700
+        title: Statistical Theory
+      - code: STAT 51200
+        title: Applied Regression Analysis
+      - code: TDM 20100
+        title: The Data Mine Seminar III
+  - term: Spring 2024
+    courses:
+      - code: CS 25300
+        title: Data Structures & Algorithms for DS/AI
+      - code: CS 39000
+        title: Great Issues in Computer Science
+      - code: MFET 24800
+        title: Industrial Robot Programming and App
+      - code: TDM 20200
+        title: The Data Mine Seminar IV
+      - code: TECH 34000
+        title: Prototyping Tech for People
+  - term: Fall 2024
+    courses:
+      - code: CS 37300
+        title: Data Mining & Machine Learning
+      - code: CS 45800
+        title: Intro to Robotics
+      - code: CS 47100
+        title: Intro to Artificial Intelligence
+      - code: MFET 34800
+        title: Intro to Robot Kinematics
+      - code: TDM 30100
+        title: The Data Mine Seminar V
+      - code: VIP 47920
+        title: Senior Participation in VIP
+  - term: Spring 2025
+    courses:
+      - code: CS 44000
+        title: Large Scale Data Analytics
+      - code: CS 44100
+        title: Data Science Capstone
+      - code: MFET 44200
+        title: ROS Programming
+      - code: STAT 42000
+        title: Intro to Time Series
+      - code: STAT 51400
+        title: Design of Experiments
+      - code: TDM 30200
+        title: The Data Mine Seminar VI

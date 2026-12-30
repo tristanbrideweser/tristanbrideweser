@@ -1,0 +1,25 @@
+projects:
+  - name: Cease
+    tagline: Multimodal non-invasive focal seizure detection and prediction
+    status: active
+    featured: true
+
+  - name: ProtoPNet for Heterogenous Multi-Agent Coalitions
+    tagline: Interpretable-by-design coalition formation
+    status: active
+    featured: true
+
+  - name: Adversarial Bimanual Chess
+    tagline: Dual-arm robotic system playing chess autonomously
+    status: archived
+    featured: false
+
+  - name: Learning-Based Collision Detection
+    tagline: PointNet encoder for collision prediction in cluttered environments
+    status: archived
+    featured: false
+
+  - name: Distributed Multi-Agent IRL
+    tagline: Consensus-based gradient tracking for decentralized inverse reinforcement learning
+    status: archived
+    featured: false

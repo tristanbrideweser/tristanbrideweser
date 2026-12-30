@@ -1,90 +1,103 @@
-import os
+from pathlib import Path
 import re
-import requests
-from datetime import datetime, timezone
+import yaml
 
-GH_USERNAME = os.environ["GH_USERNAME"]
-GH_TOKEN = os.environ["GH_TOKEN"]
-README_PATH = "README.md"
 
-HEADERS = {
-    "Authorization": f"Bearer {GH_TOKEN}",
-    "Accept": "application/vnd.github+json",
-}
+def load_yaml(path: Path) -> dict:
+    if not path.exists():
+        raise FileNotFoundError(f"Missing YAML file: {path}")
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
-def fetch_featured_repos(topic="featured", limit=5):
-    query = """
-    query($user: String!, $limit: Int!) {
-      user(login: $user) {
-        repositories(
-          first: $limit,
-          privacy: PUBLIC,
-          orderBy: {field: PUSHED_AT, direction: DESC},
-          isFork: false
-        ) {
-          nodes {
-            name
-            url
-            description
-            pushedAt
-            primaryLanguage { name }
-            repositoryTopics(first: 10) {
-              nodes { topic { name } }
-            }
-          }
-        }
-      }
-    }
-    """
-    resp = requests.post(
-        "https://api.github.com/graphql",
-        json={"query": query, "variables": {"user": GH_USERNAME, "limit": 30}},
-        headers=HEADERS,
-        timeout=15,
-    )
-    resp.raise_for_status()
-    nodes = resp.json()["data"]["user"]["repositories"]["nodes"]
 
-    filtered = [
-        r for r in nodes
-        if any(t["topic"]["name"] == topic for t in r["repositoryTopics"]["nodes"])
-    ]
-    return filtered[:limit]
+def render_course_table(yaml_path: Path) -> str:
+    data = load_yaml(yaml_path)
+    lines = [f"#### {data['program']}"]
+    if subtitle := data.get("subtitle"):
+        lines.append(f"*{subtitle}*")
+    lines.extend(["", "| Term | Courses |", "| :--- | :--- |"])
 
-def format_repos_table(repos):
-    if not repos:
-        return "_No featured repositories found._"
-    lines = [
-        "| Project | Description | Lang | Updated |",
-        "| :--- | :--- | :--- | :--- |",
-    ]
-    for r in repos:
-        desc = (r["description"] or "").replace("|", "\\|")
-        lang = r["primaryLanguage"]["name"] if r["primaryLanguage"] else "—"
-        updated = r["pushedAt"][:10]
-        lines.append(f"| [{r['name']}]({r['url']}) | {desc} | `{lang}` | {updated} |")
+    for entry in data.get("terms", []):
+        term_label = f"**{entry['term']}**"
+        if entry.get("in_progress"):
+            term_label += " *(in progress)*"
+        courses = "<br>".join(
+            f"{c['code']}: {c['title']}" for c in entry.get("courses", [])
+        )
+        lines.append(f"| {term_label} | {courses} |")
+
     return "\n".join(lines)
 
-def replace_section(content, section_name, new_body):
-    pattern = re.compile(
-        rf"(<!-- START_SECTION:{section_name} -->).*?(<!-- END_SECTION:{section_name} -->)",
-        re.DOTALL,
+
+def build_courses_markdown(data_dir: Path, files: list[str]) -> str:
+    sections = ["# Courses"]
+    for name in files:
+        sections.extend(["", render_course_table(data_dir / name)])
+    return "\n".join(sections) + "\n"
+
+
+def build_readme_summary(data_dir: Path, files: list[str]) -> str:
+    lines = [
+        "|  |  |  |",
+        "| :--- | :--- | :--- |",
+    ]
+    for name in files:
+        data = load_yaml(data_dir / name)
+        terms = data.get("terms", [])
+        span = f"{terms[0]['term']} – {terms[-1]['term']}" if terms else ""
+        count = sum(len(t.get("courses", [])) for t in terms)
+        program = data["program"]
+        lines.append(f"| **{program}** | {span} | {count} courses |")
+
+    lines.extend(["", "→ [View full course breakdown](docs/COURSES.MD)"])
+    return "\n".join(lines)
+
+
+def render_projects_section(yaml_path: Path, include_archived: bool = False) -> str:
+    data = load_yaml(yaml_path)
+    lines = ["### 🔬 Current Projects", ""]
+
+    for proj in data.get("projects", []):
+        status = proj.get("status", "active")
+        if status != "active" and not include_archived:
+            continue
+        lines.append(f"**{proj['name']}**")
+        lines.append(f"<br> *{proj['tagline']}*")
+        lines.append("")
+
+    return "\n".join(lines).strip()
+
+
+def inject_section(readme_path: Path, marker: str, content: str) -> None:
+    text = readme_path.read_text(encoding="utf-8")
+    pattern = rf"(<!-- {marker}:START -->)(.*?)(<!-- {marker}:END -->)"
+    replacement = rf"\1\n{content}\n\3"
+    updated, count = re.subn(pattern, replacement, text, flags=re.DOTALL)
+    if count == 0:
+        raise ValueError(f"Markers for {marker} not found in {readme_path}")
+    readme_path.write_text(updated, encoding="utf-8")
+
+
+def main() -> None:
+    root = Path(__file__).resolve().parent.parent
+    data_dir = root / "data"
+    course_files = ["ms_rob.yaml", "mbt.yaml", "bs_ds.yaml"]
+
+    # 1. Generate full course breakdown
+    docs_dir = root / "docs"
+    docs_dir.mkdir(parents=True, exist_ok=True)
+    (docs_dir / "COURSES.MD").write_text(
+        build_courses_markdown(data_dir, course_files), encoding="utf-8"
     )
-    replacement = rf"\1\n{new_body}\n\2"
-    return pattern.sub(replacement, content)
 
-def main():
-    with open(README_PATH, "r", encoding="utf-8") as f:
-        readme = f.read()
+    # 2. Inject summary tables and active projects into README.md
+    readme_path = root / "README.md"
+    inject_section(readme_path, "COURSES", build_readme_summary(data_dir, course_files))
+    inject_section(
+        readme_path,
+        "PROJECTS",
+        render_projects_section(data_dir / "projects.yaml", include_archived=False),
+    )
 
-    repos = fetch_featured_repos(topic="featured", limit=5)
-    readme = replace_section(readme, "active_projects", format_repos_table(repos))
-
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    readme = replace_section(readme, "last_updated", f"_Last synced: {now}_")
-
-    with open(README_PATH, "w", encoding="utf-8") as f:
-        f.write(readme)
 
 if __name__ == "__main__":
     main()
